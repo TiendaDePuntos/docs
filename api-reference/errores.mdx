@@ -40,16 +40,16 @@ En los errores de validación (`400`), el campo `errors` trae el detalle campo p
 | Código | Qué significa | Qué hacer |
 | --- | --- | --- |
 | `400` | Datos inválidos, o una regla de negocio que no se cumple (canje ya entregado, código de validación incorrecto, tope de operadores del plan alcanzado, `pointItems` vacío o ítems que no suman puntos). | Revisá `errors` y `message`. No reintentar sin corregir. |
-| `401` | Falta `x-api-key` (`Api Key is required`), o está presente pero no corresponde a ningún comercio (`Api key is invalid`). | Revisá el header. No reintentes con la misma key. |
-| `403` | El `branch_id` que mandaste no pertenece a tu comercio. | Verificá los IDs con `GET /external/branch`. |
+| `401` | Falta `x-api-key` (`Api Key is required`), o está presente pero no sirve: no corresponde a ningún comercio, está revocada o es la clave de un widget (`Api key is invalid`). | Revisá el header. No reintentes con la misma key. |
+| `403` | El `branch_id` que mandaste no pertenece a tu comercio, o la key es de solo lectura y la llamada escribe (`data.code = API_KEY_READ_ONLY`). | Verificá los IDs con `GET /external/branch`, o usá una key con permisos completos. |
 | `404` | La key es válida y el recurso no existe (cliente, premio, nivel, ítem de puntos). | Mirá el `message`. |
 | `409` | Ya existe una operación con ese `external_id`, o el dato que querés guardar está tomado: el email o documento de un cliente, la tarjeta de afiliado, los `minPoints` de un nivel. | Si es por `external_id`, **no reintentes**: los puntos ya se acreditaron. En el resto, corregí el dato. |
 | `429` | Superaste el rate limit. | Esperá y reintentá con backoff. |
 | `500` | Error del lado nuestro. | Reintentá con backoff. Si persiste, escribinos. |
 
-Algunos errores traen además un código estable en `data.code` (por ejemplo `SKU_ALREADY_IN_USE`, `PRODUCT_VARIANT_OUT_OF_STOCK` o `PURCHASE_ALREADY_CANCELED`), con datos extra en el mismo objeto `data`. Usá el código para decidir qué hacer: el `message` puede cambiar de redacción. La lista de los de variantes, formularios y cancelación está en [Premios con variantes y stock por SKU](/api-reference/variantes-stock-sku).
+Algunos errores traen además un código estable en `data.code` (por ejemplo `SKU_ALREADY_IN_USE`, `PRODUCT_VARIANT_OUT_OF_STOCK`, `PURCHASE_ALREADY_CANCELED` o `API_KEY_READ_ONLY`), con datos extra en el mismo objeto `data`. Usá el código para decidir qué hacer: el `message` puede cambiar de redacción. La lista de los de variantes, formularios y cancelación está en [Premios con variantes y stock por SKU](/api-reference/variantes-stock-sku).
 
-Un `503` indica una operación que no se pudo tomar en ese momento (por ejemplo, otro canje del mismo premio en curso): no se aplicó ningún cambio y es seguro reintentar.
+Un `503` indica una operación que no se pudo tomar en ese momento (por ejemplo, otro canje del mismo premio en curso, o que no se pudo validar la API key): no se aplicó ningún cambio y es seguro reintentar.
 
 <Note>
   Sin header, o con el header vacío, la respuesta es `401` y `Api Key is required`. Con una key que no corresponde a ningún comercio, también es `401`, con `Api key is invalid`. El `404` queda para un recurso que no existe en tu comercio (`Level not found`, `Client not found`, `PointsItem with id 12 not found`).
