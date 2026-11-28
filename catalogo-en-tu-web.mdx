@@ -3,7 +3,7 @@ title: "Mostrá tu catálogo en tu web"
 description: "Sumá tu catálogo de premios a cualquier página con dos líneas de código, sin programar un backend."
 ---
 
-El **widget de catálogo** muestra tus premios en tu propia web: imagen, nombre, precio en puntos, stock y un botón **Canjear** que lleva a tu tienda de premios. Funciona en cualquier sitio, se haga con un constructor de páginas o se programe a mano, y no necesita un servidor propio.
+El **widget de catálogo** muestra tus premios en tu propia web: imagen, nombre, precio en puntos, stock y un botón **Canjear** que lleva al cliente a ese premio en tu app. Funciona en cualquier sitio, se haga con un constructor de páginas o se programe a mano, y no necesita un servidor propio.
 
 Vos elegís qué se muestra desde el panel. Lo que ocultás no llega nunca a la web, porque el filtro se aplica en Tienda de Puntos y no en el navegador.
 
@@ -33,7 +33,7 @@ Vos elegís qué se muestra desde el panel. Lo que ocultás no llega nunca a la 
 | **Stock** | Disponible / agotado, la cantidad exacta o no mostrarlo. Un premio con "ocultar stock al cliente" nunca muestra la cantidad |
 | **Premios agotados** | Mostrarlos marcados como agotados, o no mostrarlos |
 | **Qué premios entran** | Todo el catálogo, algunas categorías o premios elegidos uno por uno. Los deshabilitados, borrados y vencidos nunca aparecen |
-| **Botón Canjear** | Tu tienda de premios, el ingreso a la tienda, el premio dentro de la tienda o una URL tuya (podés usar `{productId}` para armar el link de cada premio) |
+| **Botón Canjear** | Ese premio en la app del cliente (recomendado), el inicio de la app o una URL tuya (podés usar `{productId}` para armar el link de cada premio) |
 | **Apariencia** | Grilla o carrusel, columnas, color principal, bordes redondeados, tipografía (la de tu web o una estándar), buscador, filtro por categoría y premios por página |
 
 Los cambios se ven en tu web en alrededor de un minuto.
@@ -78,7 +78,7 @@ En **API keys y widget**, el ícono de **Ver uso y actividad** de cada widget mu
 
 <AccordionGroup>
   <Accordion title="¿Los visitantes pueden canjear desde mi web?">
-    No: el widget muestra el catálogo. El botón **Canjear** los lleva a tu tienda de premios, donde ingresan con su cuenta y canjean como siempre.
+    No: el widget muestra el catálogo. El botón **Canjear** los lleva a ese premio en tu app. Si no iniciaron sesión, primero entran o se registran y después vuelven directo al premio para canjearlo.
   </Accordion>
   <Accordion title="¿Los premios aparecen en Google?">
     No. El catálogo se arma en el navegador, así que los buscadores no lo indexan como contenido de tu página.
