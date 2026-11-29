@@ -16,15 +16,46 @@ No hay OAuth ni tokens que expiren: la misma key sirve indefinidamente hasta que
 
 <Steps>
   <Step title="Entrá al panel">
-    Ingresá a [mi.tiendadepuntos.com](https://mi.tiendadepuntos.com/auth/my-business) con tu usuario administrador.
+    Ingresá a [mi.tiendadepuntos.com](https://mi.tiendadepuntos.com/auth/my-business) con un usuario con permisos de **Integraciones**.
   </Step>
-  <Step title="Andá a Integraciones">
-    En el menú, entrá a **Configuración → Integraciones**.
+  <Step title="Abrí API keys y widget">
+    Entrá a **Configuración → Integraciones**, abrí **Opciones** y elegí **API keys y widget**.
   </Step>
-  <Step title="Copiá la key">
-    Guardala en un lugar seguro apenas la generes.
+  <Step title="Creá una clave">
+    En la pestaña **Claves de API**, tocá **Nueva clave**. Ponele un nombre que identifique al sistema que la va a usar (por ejemplo, "Mi ERP") y elegí sus permisos.
+  </Step>
+  <Step title="Copiala en ese momento">
+    La clave completa se muestra **una sola vez**. Después solo vas a ver el principio y los últimos 4 caracteres. Si la perdés, rotala.
   </Step>
 </Steps>
+
+Las claves nuevas empiezan con `tdp_sk_live_`. Si tu comercio ya tenía una API key, sigue funcionando igual y aparece en el panel como **Principal**.
+
+## Varias claves y permisos
+
+Podés tener varias claves activas, hasta 25: una por cada sistema que se conecta. Así, si tenés que cortar el acceso de uno, el resto sigue funcionando. Cada clave tiene uno de estos permisos:
+
+| Permisos | Qué puede hacer |
+| --- | --- |
+| **Completa** | Todo: leer y escribir clientes, puntos, premios y canjes. |
+| **Solo lectura** | Solo consultas (`GET`). Cualquier escritura responde `403` con `data.code = API_KEY_READ_ONLY`. |
+
+Usá **Solo lectura** para los sistemas que solo consultan datos, como un tablero o un reporte.
+
+## Rotar y revocar
+
+- **Rotar** genera una clave nueva con el mismo nombre y permisos, y la anterior deja de funcionar en el momento.
+- **Revocar** desactiva la clave para siempre.
+
+Para cambiar una clave sin cortar el servicio, creá una nueva, cargala en tu sistema y recién después revocá la vieja.
+
+<Note>
+  La clave **Principal** (la que tenía tu comercio antes de que existieran varias claves) por ahora no se puede rotar ni revocar desde el panel. Si necesitás cambiarla, escribinos.
+</Note>
+
+## Registro de uso
+
+Cada pedido hecho con una clave queda registrado durante 90 días: fecha, endpoint, respuesta, origen e IP. Lo ves en el panel, en **Ver uso y actividad** de cada clave o en la pestaña **Actividad**. Sirve para saber qué sistema usa cada clave y para detectar usos que no reconocés. Todo cambio sobre una clave (alta, permisos, rotación, revocación) también queda registrado, con quién lo hizo.
 
 ## La key identifica a tu comercio
 
@@ -34,6 +65,8 @@ La API key determina de qué comercio son los datos de cada llamada. No hace fal
   La API key da acceso completo al programa de fidelidad de tu comercio: puede acreditar puntos, suspender clientes y entregar canjes.
 
   Tratala como una contraseña: no la pongas en el código de una app móvil ni en JavaScript del navegador, donde cualquiera puede leerla. Usala solo desde tu backend, tu POS o tu ERP.
+
+  Para mostrar tus premios en una web, usá el [widget de catálogo](/catalogo-en-tu-web): tiene su propia clave, que solo lee el catálogo y sí puede ir en una web.
 </Warning>
 
 ## Trabajar por sucursal
@@ -57,9 +90,11 @@ Los IDs de tus sucursales salen de `GET /external/branch`. Si omitís el header,
 | Situación | Código | `message` |
 | --- | --- | --- |
 | No mandaste el header `x-api-key`, o vino vacío | `401` | `Api Key is required` |
-| La key no corresponde a ningún comercio | `401` | `Api key is invalid` |
+| La key no corresponde a ningún comercio, está revocada o es la clave de un widget | `401` | `Api key is invalid` |
+| La key es de solo lectura y la llamada escribe | `403` | `La API key es de solo lectura` (`data.code = API_KEY_READ_ONLY`) |
+| No se pudo validar la key en ese momento | `503` | `No se pudo validar la API key` |
 
-Los dos fallos de credencial son `401`. El `message` los separa: header ausente contra key que no pertenece a ningún comercio.
+Los fallos de credencial son `401`. El `message` separa un header ausente de una key que no sirve, pero no distingue una key inexistente de una revocada. El `503` es temporal: reintentá con backoff.
 
 El `404` queda para cuando la key es válida y el recurso pedido no existe (`Client not found`, `Level not found`, `PointsItem with id 12 not found`).
 

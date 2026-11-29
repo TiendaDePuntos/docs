@@ -33,7 +33,7 @@
         "groups": [
           {
             "group": "Guías del panel",
-            "pages": ["documentacion", "primeros-pasos", "pantallas-principales"]
+            "pages": ["documentacion", "primeros-pasos", "pantallas-principales", "catalogo-en-tu-web"]
           },
           {
             "group": "API · Empezar",

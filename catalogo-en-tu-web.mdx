@@ -1,0 +1,92 @@
+---
+title: "Mostrá tu catálogo en tu web"
+description: "Sumá tu catálogo de premios a cualquier página con dos líneas de código, sin programar un backend."
+---
+
+El **widget de catálogo** muestra tus premios en tu propia web: imagen, nombre, precio en puntos, stock y un botón **Canjear** que lleva al cliente a ese premio en tu app. Funciona en cualquier sitio, se haga con un constructor de páginas o se programe a mano, y no necesita un servidor propio.
+
+Vos elegís qué se muestra desde el panel. Lo que ocultás no llega nunca a la web, porque el filtro se aplica en Tienda de Puntos y no en el navegador.
+
+## 1. Creá el widget
+
+<Steps>
+  <Step title="Abrí API keys y widget">
+    En el panel, entrá a **Configuración → Integraciones → Opciones → API keys y widget**. También llegás desde **Catálogo → Opciones → Mostrá tu catálogo en tu web**.
+  </Step>
+  <Step title="Creá un widget nuevo">
+    En la pestaña **Widget de catálogo**, tocá **Nuevo widget** y ponele un nombre (por ejemplo, "Mi landing").
+  </Step>
+  <Step title="Cargá dónde se va a mostrar">
+    Tocá **Configurar catálogo** y, en **Dominios permitidos**, cargá la dirección de tu web con `https` y sin rutas: por ejemplo `https://www.milanding.com.ar`. Uno por línea si son varios.
+  </Step>
+</Steps>
+
+<Warning>
+  Sin dominios cargados, el widget no se muestra en ninguna web. Es a propósito: así nadie puede poner tu catálogo en otro sitio.
+</Warning>
+
+## 2. Elegí qué se muestra
+
+| Opción | Valores |
+| --- | --- |
+| **Precio en puntos** | "Desde X puntos" (el más bajo entre tus niveles), el precio sin nivel, el precio de cada nivel o no mostrarlo |
+| **Stock** | Disponible / agotado, la cantidad exacta o no mostrarlo. Un premio con "ocultar stock al cliente" nunca muestra la cantidad |
+| **Premios agotados** | Mostrarlos marcados como agotados, o no mostrarlos |
+| **Qué premios entran** | Todo el catálogo, algunas categorías o premios elegidos uno por uno. Los deshabilitados, borrados y vencidos nunca aparecen |
+| **Botón Canjear** | Ese premio en la app del cliente (recomendado), el inicio de la app o una URL tuya (podés usar `{productId}` para armar el link de cada premio) |
+| **Apariencia** | Grilla o carrusel, columnas, color principal, bordes redondeados, tipografía (la de tu web o una estándar), buscador, filtro por categoría y premios por página |
+
+Los cambios se ven en tu web en alrededor de un minuto.
+
+## 3. Pegá el código en tu web
+
+En la misma pantalla, en **Código para tu web**, tocá **Copiar código** y pegalo donde quieras que aparezca el catálogo. Son dos líneas:
+
+```html
+<script src="URL_DEL_SCRIPT" defer></script>
+<tdp-catalog data-key="tdp_pk_live_..."></tdp-catalog>
+```
+
+Copialas siempre desde el panel: ya traen la dirección del script y la clave de tu widget.
+
+<Note>
+  La clave del widget (`tdp_pk_live_…`) **no es secreta**: va en el código de la página y cualquiera puede verla. No es un riesgo, porque solo sirve para leer tu catálogo y únicamente responde a los dominios que cargaste. Es distinta de las [claves de la API](/api-reference/autenticacion), que sí son secretas y nunca tienen que ir en una web.
+</Note>
+
+## Ajustes desde el código
+
+Quien arma la página puede pisar la apariencia configurada en el panel con estos atributos de `<tdp-catalog>`:
+
+| Atributo | Valores |
+| --- | --- |
+| `data-layout` | `grid` o `carousel` |
+| `data-columns` | De 1 a 6 |
+| `data-accent` | Un color `#RRGGBB` |
+| `data-radius` | De 0 a 32 (píxeles) |
+| `data-font` | `inherit` (la de la web) o `system` |
+| `data-search`, `data-categories` | `true` o `false` |
+| `data-page-size` | De 1 a 48 |
+| `data-fallback`, `data-fallback-text` | Un link que se muestra si el catálogo no carga. Sin él, el bloque se oculta |
+
+También acepta las variables CSS `--tdp-accent`, `--tdp-radius` y `--tdp-columns`. El widget usa sus propios estilos aislados: no cambia el diseño de tu página ni se rompe por los estilos de ella. Tampoco usa cookies.
+
+## Ver el uso
+
+En **API keys y widget**, el ícono de **Ver uso y actividad** de cada widget muestra cuántas veces se cargó por día, desde qué sitios y si hubo pedidos rechazados (por ejemplo, desde un dominio que no cargaste). Cada pedido queda registrado durante 90 días.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Los visitantes pueden canjear desde mi web?">
+    No: el widget muestra el catálogo. El botón **Canjear** los lleva a ese premio en tu app. Si no iniciaron sesión, primero entran o se registran y después vuelven directo al premio para canjearlo.
+  </Accordion>
+  <Accordion title="¿Los premios aparecen en Google?">
+    No. El catálogo se arma en el navegador, así que los buscadores no lo indexan como contenido de tu página.
+  </Accordion>
+  <Accordion title="¿Puedo tener más de un widget?">
+    Sí: uno por sitio o por diseño, cada uno con su configuración y sus dominios.
+  </Accordion>
+  <Accordion title="Lo pegué y no aparece nada">
+    Revisá que la dirección exacta de tu web (con `https` y, si corresponde, con `www`) esté en **Dominios permitidos**, y que hayas guardado la configuración. Si probás en tu computadora, sumá también `http://localhost` con el puerto que uses.
+  </Accordion>
+</AccordionGroup>
