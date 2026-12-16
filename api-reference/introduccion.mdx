@@ -147,8 +147,10 @@ Los listados aceptan siempre los mismos parámetros: `page` (arranca en 1), `lim
 }
 ```
 
+Con 0 resultados, `meta.totalPages` es `0`, `links.next` es `null` y `links.last` apunta a `page=1` (una página vacía), no a `page=0`.
+
 <Tip>
-  Para recorrer un padrón completo conviene pedir `limit=200` e iterar con `page` hasta que `currentPage` llegue a `totalPages`.
+  Para recorrer un padrón completo conviene pedir `limit=200` e iterar con `page` mientras `links.next` no sea `null`. Si cortás cuando `currentPage` llega a `totalPages`, tené en cuenta el caso de 0 resultados (`totalPages` en `0`).
 </Tip>
 
 ## Escrituras: reemplazo total vs. incremental
