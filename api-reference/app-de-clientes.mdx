@@ -34,7 +34,7 @@ Cada usuario de tu app tiene que quedar asociado a un cliente de Tienda de Punto
     [`GET /external/clients/search`](/api-reference/endpoints/clientes/buscar-un-cliente-por-email-o-documento) con el email o el documento del usuario (`query`). La búsqueda es exacta, no parcial.
   </Step>
   <Step title="Si no existe, crealo">
-    Ante un `404` (`Client not found`), [`POST /external/clients`](/api-reference/endpoints/clientes/crear-un-cliente). Si el usuario llegó invitado por un amigo, mandá su código en `referralCode` (opcional).
+    Ante un `404` (`Client not found`), [`POST /external/clients`](/api-reference/endpoints/clientes/crear-un-cliente). Si el usuario llegó invitado por un amigo, mandá su código en `referralCode` (opcional). La respuesta `201` te dice en `referral` si el código se aplicó (ver «Código de referido en el alta», más abajo).
   </Step>
   <Step title="Guardá el id">
     Guardá el `id` del cliente junto al usuario de tu app. De acá en más todas las llamadas usan ese `id`.
@@ -48,6 +48,27 @@ curl "https://api-qa.tiendadepuntos.com/external/clients/search?query=maria@ejem
 
 <Note>
   `referralCode` solo se acepta **al dar de alta** al cliente. No se puede agregar ni cambiar después con `PUT /external/clients/{id}`.
+</Note>
+
+### Código de referido en el alta
+
+`referralCode` se normaliza antes de validarlo: se quitan los espacios de los extremos y se pasa a mayúsculas, así que `" k7p2qx9m "` vale lo mismo que `K7P2QX9M`. Tiene que quedar de 8 caracteres; si no, el alta responde `400`.
+
+Un código que no se puede aplicar **no hace fallar el alta**: el cliente se crea igual y la respuesta `201` trae el resultado en `data.referral`:
+
+| `data.referral` | Qué pasó |
+| --- | --- |
+| `null` | No mandaste `referralCode`. |
+| `{ "applied": true }` | El código es de un cliente de tu comercio y el programa de referidos lo acepta: el alta queda registrada como referida. |
+| `{ "applied": false, "reason": "REFERRAL_CODE_NOT_FOUND" }` | Ningún cliente de tu comercio tiene ese código. Un código de otro comercio da la misma respuesta. |
+| `{ "applied": false, "reason": "REFERRAL_PROGRAM_DISABLED" }` | El programa de referidos del comercio no acepta códigos: está apagado, o está en pausa con la recompensa configurada para cuando el amigo se registra. |
+
+El resto de `data` es el cliente creado, con los mismos campos que [`GET /external/clients/{id}`](/api-reference/endpoints/clientes/obtener-un-cliente). Si el programa no acepta códigos, la respuesta es `REFERRAL_PROGRAM_DISABLED` aunque el código tampoco exista: el programa se evalúa primero.
+
+Con `applied: false` podés avisarle al usuario que el código no se aplicó, pero el cliente ya está creado: no lo vuelvas a dar de alta.
+
+<Note>
+  `applied: true` anticipa el resultado: el vínculo con el referente se registra de forma asincrónica, unos segundos después del alta. Si consultás los referidos del referente inmediatamente, puede que el nuevo cliente todavía no aparezca.
 </Note>
 
 <Warning>
@@ -87,15 +108,21 @@ curl "https://api-qa.tiendadepuntos.com/external/clients/search?query=maria@ejem
 
 <Steps>
   <Step title="Listá las encuestas">
-    `GET /external/surveys?clientId=...`. Con `clientId`, cada encuesta trae `isCompleted`: ocultá o marcá como respondidas las que ya completó.
+    `GET /external/surveys?clientId=...&available=true` devuelve solo las que ese cliente todavía puede responder: excluye las que ya respondió y, si el cliente está suspendido, la página viene vacía. La paginación y `meta.totalItems` cuentan solo las disponibles.
+
+    Sin `available`, el listado trae todas las encuestas publicadas y, con `clientId`, cada una indica en `isCompleted` si ya la respondió. Sirve si querés mostrar las respondidas marcadas en vez de ocultarlas.
   </Step>
   <Step title="Mostrá el detalle">
-    `GET /external/surveys/{id}` trae las preguntas y sus opciones.
+    `GET /external/surveys/{id}` trae las preguntas y sus opciones. La `description` de la encuesta llega en texto plano, sin HTML: los saltos de línea vienen como `\n`.
   </Step>
   <Step title="Mandá las respuestas">
-    `POST /external/surveys/{id}/responses` con el `clientId` y una respuesta por **cada** pregunta. Acredita los puntos de la encuesta.
+    `POST /external/surveys/{id}/responses`, con el `id` de la encuesta en la ruta, el `clientId` y una respuesta por **cada** pregunta. Acredita los puntos de la encuesta.
   </Step>
 </Steps>
+
+<Note>
+  `available=true` exige `clientId`. Sin él, la respuesta es `400` (`Error de validación`), con el detalle `clientId es obligatorio cuando available=true` en `errors`.
+</Note>
 
 ```json
 {
@@ -118,7 +145,7 @@ curl "https://api-qa.tiendadepuntos.com/external/clients/search?query=maria@ejem
     `GET /external/raffles/{id}` y `GET /external/raffles/{id}/rewards`.
   </Step>
   <Step title="Inscribí al cliente">
-    `POST /external/raffles/{id}/inscriptions` con el `clientId` (y la cantidad de `chances`, si el sorteo las admite).
+    `POST /external/raffles/{id}/inscriptions` con el `clientId` (y la cantidad de `chances`, si el sorteo las admite). Ver las reglas de reinscripción más abajo.
   </Step>
   <Step title="Mostrá sus inscripciones">
     `GET /external/clients/{clientId}/raffle-inscriptions` con sus chances y si ganó.
@@ -127,10 +154,12 @@ curl "https://api-qa.tiendadepuntos.com/external/clients/search?query=maria@ejem
 
 ## Reglas que tu app tiene que respetar
 
-- **Una encuesta, una vez por cliente.** Si ya la respondió, la API devuelve `400` (`Ya has respondido esta encuesta anteriormente`). Usá `isCompleted` para no ofrecerla de nuevo.
+- **Una encuesta, una vez por cliente.** Si ya la respondió, la API devuelve `400` (`Ya has respondido esta encuesta anteriormente`). Listá con `available=true` (o usá `isCompleted`) para no ofrecerla de nuevo.
 - **Un cliente suspendido no puede** responder encuestas, canjear premios ni inscribirse en sorteos. Mostrale un mensaje claro en lugar de dejarlo intentar.
 - **Inscribirse en un sorteo puede costar puntos.** Si el sorteo tiene `chancePointsCost`, se descuentan `chancePointsCost × chances` del saldo en la misma operación. Pedí confirmación al cliente antes de inscribirlo.
-- **En los sorteos gratis hay una sola inscripción por cliente**, con 1 chance. Los sorteos que admiten chances variables permiten volver a inscribirse para sumar más.
+- **Reinscripción según el tipo de sorteo:**
+  - Con chances variables (`allowsVariableChances: true`): el cliente puede inscribirse **varias veces, sin tope**. Cada inscripción descuenta `chancePointsCost × chances` y suma esas chances a su inscripción (la respuesta trae el total acumulado).
+  - De pago fijo (cobra puntos pero no admite chances variables) o gratis: una sola inscripción por cliente. La segunda responde `409` (`Ya te inscribiste en este sorteo`) y no descuenta puntos.
 - **Los sorteos pueden tener cupo máximo.** Si se llenó, la inscripción falla.
 - **`referralCode` solo se manda al crear el cliente.**
 - **El `code` de un canje o de un premio ganado es una credencial.** Quien lo tiene puede retirar el premio. Mostralo solo al cliente dueño, no lo loguees y no lo compartas por canales abiertos.
@@ -138,13 +167,15 @@ curl "https://api-qa.tiendadepuntos.com/external/clients/search?query=maria@ejem
 
 ### Interpretar los movimientos
 
+`GET /external/clients/{clientId}/movements` y `/movements/summary` responden `404` (`Client not found`) si el cliente no existe o es de otro comercio, en lugar de una respuesta vacía.
+
 El campo `points` de un movimiento viene **tal como quedó registrado** y su signo no es uniforme entre tipos. No lo uses solo para decidir si el movimiento suma o resta: mirá `transactionType` (`sum-of-points`, `sub-of-points`, `purchase`, `raffle`, `raffle-winner-reward`) y `operationType` (el origen: compra, encuesta, referido, vencimiento, etc.). Para mostrar el saldo, usá `balanceAfter` (puede venir `null` en movimientos antiguos).
 
 El filtro `status` es por igualdad exacta: `done` no incluye a `expired`.
 
 ## Qué funcionalidades tiene cada comercio
 
-Encuestas, sorteos, referidos y bonificaciones dependen del plan del comercio. Si el plan no las incluye, o las incluye pero el comercio no tiene ninguna activa (por ejemplo, ninguna encuesta publicada), esos endpoints responden `403` con `data.code: BUSINESS_FEATURE_NOT_AVAILABLE`.
+Encuestas, sorteos, referidos, bonificaciones y el multiplicador de puntos dependen del plan del comercio. Si el plan no las incluye, o las incluye pero el comercio no tiene ninguna activa (por ejemplo, ninguna encuesta publicada), esos endpoints responden `403` con `data.code: BUSINESS_FEATURE_NOT_AVAILABLE` y la funcionalidad en `data.feature` (`surveys`, `raffles`, `referral` o `pointRules`). Ver [Funcionalidades fuera del plan](/api-reference/errores#funcionalidades-fuera-del-plan).
 
 <Note>
   No lo trates como un error: es la señal para ocultar esa sección de la app. `GET /external/clients/{clientId}/summary` ya lo resuelve en una llamada, porque cada bloque (`referrals`, `surveys`, `raffles`, etc.) viene en `null` cuando no está disponible. Usalo para decidir qué secciones mostrar.
@@ -152,17 +183,23 @@ Encuestas, sorteos, referidos y bonificaciones dependen del plan del comercio. S
 
 ## Paginación
 
-Los listados devuelven `{ data, meta, links }`. Para pasar a la página siguiente, seguí el valor de `links` que devuelve la API: conserva los filtros que mandaste (por ejemplo `clientId` o `status`). Si armás la URL a mano, acordate de repetirlos todos. Ver [Listados paginados](/api-reference/introduccion#listados-paginados).
+Los listados devuelven `{ data, meta, links }`. Para pasar a la página siguiente, seguí el valor de `links` que devuelve la API: conserva los filtros que mandaste (por ejemplo `clientId`, `status` o `available`). Si armás la URL a mano, acordate de repetirlos todos. Con 0 resultados, `links.last` apunta a `page=1` (una página vacía) y `meta.totalPages` es `0`. Ver [Listados paginados](/api-reference/introduccion#listados-paginados).
+
+## Contar referidos
+
+`invitedCount` de [`GET /external/clients/{clientId}/referrals/summary`](/api-reference/endpoints/referidos/obtener-el-resumen-de-referidos-de-un-cliente) cuenta **todos** los amigos que se registraron con el código del cliente, se hayan convertido o no (pendientes incluidos). Coincide con `meta.totalItems` de `GET /external/clients/{clientId}/referrals` y con `referrals.invitedCount` de `GET /external/clients/{clientId}/summary`.
 
 ## Errores que tu app tiene que manejar
 
 | Caso | Qué hacer |
 | --- | --- |
 | `403` con `BUSINESS_FEATURE_NOT_AVAILABLE` | Ocultá la sección. |
-| `409` al inscribirse en un sorteo (`Ya te inscribiste en este sorteo`, `El sorteo ha llegado al maximo de participantes`) | No hubo inscripción nueva ni se descontaron puntos. Avisale al cliente. |
+| `409` al inscribirse en un sorteo (`Ya te inscribiste en este sorteo`, `El sorteo ha llegado al maximo de participantes`) | No hubo inscripción nueva ni se descontaron puntos. Avisale al cliente. `Ya te inscribiste` solo aparece en sorteos gratis o de pago fijo. |
 | `409` al canjear (puntos insuficientes, cliente suspendido, sin stock, nivel insuficiente) | Mostrá el motivo según el `message`. |
 | `503` al responder una encuesta, inscribirse o canjear | Hay otra operación en curso para ese cliente. No se aplicó nada: reintentá en unos segundos. |
-| `400` en encuestas | Falta una respuesta, una opción no existe, la calificación no es un entero de 1 a 5, ya la respondió, o el cliente está suspendido. |
+| `400` en encuestas | Falta una respuesta, una opción no existe, la calificación no es un entero de 1 a 5, ya la respondió, o el cliente está suspendido. En el listado, `available=true` sin `clientId`. |
+| `404` en movimientos | El `clientId` no existe o es de otro comercio. Revisá el vínculo usuario-cliente de tu backend. |
+| `429` | Superaste el rate limit (20 requests cada 5 segundos por API key en general). Esperá lo que indique `Retry-After` y reintentá. Ver [Rate limits](/api-reference/errores#rate-limits). |
 
 El detalle de todos los códigos está en [Errores y límites](/api-reference/errores).
 

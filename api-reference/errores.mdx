@@ -19,7 +19,7 @@ Los errores devuelven un cuerpo con esta forma:
 }
 ```
 
-En los errores de validación (`400`), el campo `errors` trae el detalle campo por campo:
+En los errores de validación (`400`), el campo `errors` trae el detalle campo por campo. El valor rechazado no se devuelve:
 
 ```json
 {
@@ -29,7 +29,7 @@ En los errores de validación (`400`), el campo `errors` trae el detalle campo p
     {
       "field": "amount",
       "constraints": { "isNumber": "amount must be a number conforming to the specified constraints" },
-      "value": "cincuenta"
+      "children": []
     }
   ]
 }
@@ -41,11 +41,11 @@ En los errores de validación (`400`), el campo `errors` trae el detalle campo p
 | --- | --- | --- |
 | `400` | Datos inválidos, o una regla de negocio que no se cumple (canje ya entregado, código de validación incorrecto, tope de operadores del plan alcanzado, `pointItems` vacío o ítems que no suman puntos). En `GET /external/purchase`, `page`, `limit` o `clientId` que no son enteros mayores o iguales a 1. En encuestas: calificación fuera de 1 a 5, opción que no existe en la pregunta, pregunta sin responder, encuesta ya respondida o cliente suspendido. | Revisá `errors` y `message`. No reintentar sin corregir. |
 | `401` | Falta `x-api-key` (`Api Key is required`), o está presente pero no sirve: no corresponde a ningún comercio, está revocada o es la clave de un widget (`Api key is invalid`). | Revisá el header. No reintentes con la misma key. |
-| `403` | El `branch_id` que mandaste no pertenece a tu comercio, o la key es de solo lectura y la llamada escribe (`data.code = API_KEY_READ_ONLY`). O, con `data.code: BUSINESS_FEATURE_NOT_AVAILABLE`, la funcionalidad (encuestas, sorteos, referidos, bonificaciones) no está en el plan del comercio, **o** sí está pero el comercio no tiene ítems activos de ese tipo (por ejemplo, ninguna encuesta publicada). | Verificá los IDs con `GET /external/branch`, o usá una key con permisos completos. Si es `BUSINESS_FEATURE_NOT_AVAILABLE`, ocultá esa sección: no se resuelve reintentando. |
-| `404` | La key es válida y el recurso no existe (cliente, premio, nivel, ítem de puntos). | Mirá el `message`. |
+| `403` | El `branch_id` que mandaste no pertenece a tu comercio, o la key es de solo lectura y la llamada escribe (`data.code = API_KEY_READ_ONLY`). O, con `data.code: BUSINESS_FEATURE_NOT_AVAILABLE`, la funcionalidad no está en el plan del comercio, **o** sí está pero el comercio no tiene ítems activos de ese tipo (por ejemplo, ninguna encuesta publicada). Ver [Funcionalidades fuera del plan](#funcionalidades-fuera-del-plan). | Verificá los IDs con `GET /external/branch`, o usá una key con permisos completos. Si es `BUSINESS_FEATURE_NOT_AVAILABLE`, ocultá esa sección: no se resuelve reintentando. |
+| `404` | La key es válida y el recurso no existe en tu comercio (cliente, premio, nivel, ítem de puntos). Un cliente de otro comercio da el mismo `404` que uno inexistente, también en `GET /external/clients/{clientId}/movements` y `/movements/summary`. | Mirá el `message`. |
 | `409` | Ya existe una operación con ese `external_id`, o el dato que querés guardar está tomado: el email o documento de un cliente, la tarjeta de afiliado, los `minPoints` de un nivel. | Si es por `external_id`, **no reintentes**: los puntos ya se acreditaron. En los 409 de sorteos (`Ya te inscribiste en este sorteo`, `El sorteo ha llegado al maximo de participantes`) **no hubo inscripción nueva** ni se descontaron puntos. En el resto, corregí el dato. |
 | `503` | Hay otra operación concurrente sobre el mismo recurso (un canje del mismo premio, una respuesta del mismo cliente a una encuesta, una inscripción a un sorteo). No se aplicó ningún cambio. | Es seguro reintentar en unos segundos. |
-| `429` | Superaste el rate limit. | Esperá y reintentá con backoff. |
+| `429` | Superaste el rate limit. Ver [Rate limits](#rate-limits). | Esperá los segundos que indica el header `Retry-After` y reintentá. |
 | `500` | Error del lado nuestro. | Reintentá con backoff. Si persiste, escribinos. |
 
 Algunos errores traen además un código estable en `data.code` (por ejemplo `SKU_ALREADY_IN_USE`, `PRODUCT_VARIANT_OUT_OF_STOCK`, `PURCHASE_ALREADY_CANCELED` o `API_KEY_READ_ONLY`), con datos extra en el mismo objeto `data`. Usá el código para decidir qué hacer: el `message` puede cambiar de redacción. La lista de los de variantes, formularios y cancelación está en [Premios con variantes y stock por SKU](/api-reference/variantes-stock-sku).
@@ -55,6 +55,31 @@ Un `503` indica una operación que no se pudo tomar en ese momento (por ejemplo,
 <Note>
   Sin header, o con el header vacío, la respuesta es `401` y `Api Key is required`. Con una key que no corresponde a ningún comercio, también es `401`, con `Api key is invalid`. El `404` queda para un recurso que no existe en tu comercio (`Level not found`, `Client not found`, `PointsItem with id 12 not found`).
 </Note>
+
+## Funcionalidades fuera del plan
+
+Encuestas, sorteos, referidos, bonificaciones y el multiplicador de puntos dependen del plan del comercio. Si el plan no incluye la funcionalidad, o la incluye pero el comercio no tiene ítems activos de ese tipo, el endpoint responde `403` con `data.code: BUSINESS_FEATURE_NOT_AVAILABLE` y la funcionalidad en `data.feature`:
+
+```json
+{
+  "statusCode": 403,
+  "timestamp": "2026-07-31T14:05:12.431Z",
+  "path": "/external/surveys",
+  "method": "GET",
+  "message": "La funcionalidad no está incluida en el plan del comercio",
+  "errors": null,
+  "data": { "code": "BUSINESS_FEATURE_NOT_AVAILABLE", "feature": "surveys" }
+}
+```
+
+| `data.feature` | Endpoints |
+| --- | --- |
+| `surveys` | `/external/surveys` |
+| `raffles` | `/external/raffles` y `GET /external/clients/{clientId}/raffle-inscriptions` |
+| `referral` | `/external/clients/{clientId}/referrals` y `/referrals/summary` |
+| `pointRules` | Bonificaciones (`/external/point-rules`) y `GET /external/clients/{clientId}/active-multiplier` |
+
+`GET /external/clients/{clientId}/summary` no responde `403` por esto: los bloques de las funcionalidades que el comercio no tiene vienen en `null`.
 
 ## Idempotencia
 
@@ -77,16 +102,54 @@ curl -X PUT https://api.tiendadepuntos.com/external/tags/cancel/FAC-A-0001-00012
 
 ## Rate limits
 
-Cada límite se cuenta de forma distinta, según la columna de la tabla.
+Todas las rutas `/external` tienen un límite general de **20 requests cada 5 segundos por API key**. Se cuenta por key, no por IP: si tenés varias keys, cada una tiene su propio cupo, y varios comercios que salen desde la misma IP no se pisan entre sí.
 
-| Endpoints | Límite |
+Algunos endpoints tienen un límite propio que **reemplaza** al general. También se cuenta por API key, y por separado para cada endpoint:
+
+| Endpoint | Límite |
 | --- | --- |
-| `/external/tags/*` | 10 requests por segundo, por IP de origen |
-| `POST /external/tags/add/preview` | 30 requests por segundo, por IP de origen. Es un cupo aparte: simular no consume el de la suma real |
-| `GET /external/validation-code/qrs`<br/>`GET /external/validation-code/{qrId}/current` | 5 requests por minuto por cada sucursal, con un mínimo de 5 |
-| `POST /external/validation-code/{qrId}/validate` | 10 intentos por minuto |
+| `POST /external/tags` | 10 requests por segundo |
+| `PUT /external/tags/{id}` | 10 requests por segundo |
+| `POST /external/tags/add` | 10 requests por segundo |
+| `PUT /external/tags/cancel/{externalId}` | 10 requests por segundo |
+| `POST /external/tags/add/preview` | 30 requests por segundo. Es un cupo aparte: simular no consume el de la suma real |
+| `POST /external/webhooks` | 10 requests por minuto |
+| `PUT /external/webhooks/{id}` | 10 requests por minuto |
+| `POST /external/webhooks/{id}/rotate-secret` | 5 requests por minuto |
 
-Los endpoints de código de validación devuelven headers informativos en cada respuesta:
+Los endpoints de código de validación se cuentan de otra forma, por comercio y no por key, y no consumen el límite general:
+
+| Endpoint | Límite |
+| --- | --- |
+| `GET /external/validation-code/qrs`<br/>`GET /external/validation-code/{qrId}/current` | 5 requests por minuto por cada sucursal del comercio, con un mínimo de 5 |
+| `POST /external/validation-code/{qrId}/validate` | 10 intentos por minuto por comercio |
+
+Los requests sin `x-api-key`, o con una key inválida, se limitan por IP de origen: 100 requests cada 5 segundos. Hasta llegar a ese tope responden `401`; después, `429`.
+
+### La respuesta 429
+
+Al superar el límite general o uno propio, la respuesta es un `429` con el header `Retry-After`, que indica cuántos **segundos** esperar antes de reintentar:
+
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 5
+```
+
+```json
+{
+  "statusCode": 429,
+  "timestamp": "2026-07-31T14:05:12.431Z",
+  "path": "/external/tags/add",
+  "method": "POST",
+  "message": "ThrottlerException: Too Many Requests",
+  "errors": null,
+  "data": null
+}
+```
+
+Ante un `429`, esperá lo que diga `Retry-After` y reintentá el mismo request. Si es un `POST /external/tags/add`, reintentá con el mismo `external_id`: si el original sí se había procesado, vas a recibir el `409` de idempotencia en vez de acreditar dos veces.
+
+Los endpoints de código de validación responden el `429` con el mismo formato, `"message": "Rate limit excedido. Intente más tarde."` y sin `Retry-After`. En cambio, devuelven headers informativos en cada respuesta:
 
 ```
 X-RateLimit-Limit: 25
@@ -97,21 +160,11 @@ X-RateLimit-Remaining: 18
   Si hacés polling del código de validación, usá el `validationWindowSeconds` que devuelve `GET /external/validation-code/qrs` para espaciar las llamadas. No tiene sentido consultar más seguido que la rotación del código.
 </Tip>
 
-Al superar el límite, la respuesta es un `429`:
-
-```json
-{
-  "success": false,
-  "status": 429,
-  "message": "Rate limit excedido. Intente más tarde."
-}
-```
-
 ## Recomendaciones para producción
 
 <AccordionGroup>
   <Accordion title="Reintentos con backoff exponencial">
-    Reintentá solo ante `429`, `503` y `5xx`, con esperas crecientes (1s, 2s, 4s...). Los `4xx` restantes no se resuelven reintentando.
+    Reintentá solo ante `429`, `503` y `5xx`. Ante un `429`, esperá lo que indique `Retry-After`; ante `503` y `5xx`, usá esperas crecientes (1s, 2s, 4s...). Los `4xx` restantes no se resuelven reintentando.
   </Accordion>
   <Accordion title="Nunca reintentes un 409 por external_id">
     Un `409` por `external_id` confirma que la operación ya existe. Marcala como exitosa en tu sistema. Los demás `409` no significan lo mismo: en sorteos (`Ya te inscribiste en este sorteo`, `El sorteo ha llegado al maximo de participantes`) indican que **no** hubo una inscripción nueva, y en canjes (puntos insuficientes, sin stock) que el canje no se hizo.
