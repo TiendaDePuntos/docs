@@ -8149,17 +8149,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -8410,17 +8430,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -8733,17 +8773,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -9053,17 +9113,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -9286,17 +9366,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -9512,17 +9612,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
                     },
                     "message": {
                       "type": "string",
                       "example": "Rate limit excedido. Intente más tarde."
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -9735,17 +9855,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
                     },
                     "message": {
                       "type": "string",
                       "example": "Rate limit excedido. Intente más tarde."
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -9974,17 +10114,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "Demasiados intentos de validación. Intente más tarde."
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -13580,7 +13740,7 @@
             }
           },
           "400": {
-            "description": "Se mandó `available=true` sin `clientId`, o algún parámetro no es válido.",
+            "description": "Se mandó `available=true` sin `clientId`, o algún parámetro no es válido. Como todo error de validación, `message` es `Error de validación` y el detalle va en `errors[].constraints`; sin `clientId` llega `isDefined: \"clientId es obligatorio cuando available=true\"` junto con las reglas de formato del campo.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13597,22 +13757,33 @@
                     },
                     "path": {
                       "type": "string",
-                      "example": "/external/tags/add"
+                      "example": "/external/surveys?available=true"
                     },
                     "method": {
                       "type": "string",
-                      "example": "POST"
+                      "example": "GET"
                     },
                     "message": {
                       "type": "string",
-                      "example": "clientId es obligatorio cuando available=true"
+                      "example": "Error de validación"
                     },
                     "errors": {
                       "type": "array",
                       "nullable": true,
                       "items": {
                         "type": "object"
-                      }
+                      },
+                      "example": [
+                        {
+                          "field": "clientId",
+                          "constraints": {
+                            "isDefined": "clientId es obligatorio cuando available=true",
+                            "min": "clientId must not be less than 1",
+                            "isInt": "clientId must be an integer number"
+                          },
+                          "children": []
+                        }
+                      ]
                     },
                     "data": {
                       "type": "object",
@@ -18738,17 +18909,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -19276,17 +19467,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
@@ -19801,17 +20012,37 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    },
-                    "status": {
+                    "statusCode": {
                       "type": "integer",
                       "example": 429
                     },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
                     "message": {
                       "type": "string",
-                      "example": "Rate limit excedido. Intente más tarde."
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
                     }
                   }
                 }
