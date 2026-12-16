@@ -149,7 +149,7 @@ Retry-After: 5
 
 Ante un `429`, esperá lo que diga `Retry-After` y reintentá el mismo request. Si es un `POST /external/tags/add`, reintentá con el mismo `external_id`: si el original sí se había procesado, vas a recibir el `409` de idempotencia en vez de acreditar dos veces.
 
-Los endpoints de código de validación responden el `429` con el mismo formato, `"message": "Rate limit excedido. Intente más tarde."` y sin `Retry-After`. En cambio, devuelven headers informativos en cada respuesta:
+Los endpoints de código de validación responden el `429` con el mismo formato y sin `Retry-After`. El `message` es `Rate limit excedido. Intente más tarde.` en `qrs` y `current`, y `Demasiados intentos de validación. Intente más tarde.` en `validate`. En cambio, devuelven headers informativos en cada respuesta:
 
 ```
 X-RateLimit-Limit: 25
