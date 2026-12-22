@@ -290,7 +290,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -584,7 +584,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -837,7 +837,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -1098,7 +1098,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -1346,7 +1346,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -1766,7 +1766,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -2071,7 +2071,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -2325,7 +2325,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -2578,7 +2578,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -2883,7 +2883,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -3141,7 +3141,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -3418,7 +3418,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -3663,7 +3663,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -3916,7 +3916,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -4306,7 +4306,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -4556,7 +4556,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -4809,7 +4809,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -5061,7 +5061,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -5314,7 +5314,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -5575,7 +5575,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -5823,7 +5823,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -6182,7 +6182,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -6476,7 +6476,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -6729,7 +6729,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -7034,7 +7034,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -7282,7 +7282,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -7535,7 +7535,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -7846,7 +7846,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -10469,7 +10469,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -10719,7 +10719,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -10972,7 +10972,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -11233,7 +11233,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -11481,7 +11481,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -11880,7 +11880,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -12186,7 +12186,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -12253,386 +12253,6 @@
           "metadata": {
             "title": "Obtener una bonificación",
             "sidebarTitle": "Obtener una bonificación"
-          }
-        }
-      }
-    },
-    "/external/clients/{clientId}/movements": {
-      "get": {
-        "description": "Devuelve los movimientos de puntos del cliente (sumas, restas, canjes y sorteos), paginados y ordenados por fecha de última actualización, del más nuevo al más viejo salvo que pidas `sortOrder=asc`.\n\n`status` filtra por igualdad exacta: `done` no incluye a `expired`.\n\nSi el cliente no existe o pertenece a otro comercio, responde 404.\n\n**Atención**: este endpoint devuelve `{ data, meta, links }` en la raíz, sin el envelope `{ success, status, message, data }`.",
-        "operationId": "ExternalClientMovementsController_findAll",
-        "parameters": [
-          {
-            "name": "clientId",
-            "required": true,
-            "in": "path",
-            "description": "ID del cliente en Tienda de Puntos. Si no existe, o pertenece a otro comercio, responde 404.",
-            "schema": {
-              "type": "integer",
-              "example": 48213
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "example": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "description": "Cantidad de resultados por página. Máximo 200.",
-            "schema": {
-              "minimum": 1,
-              "maximum": 200,
-              "default": 10,
-              "example": 10,
-              "type": "number"
-            }
-          },
-          {
-            "name": "transactionType",
-            "required": false,
-            "in": "query",
-            "description": "Tipo de movimiento.",
-            "schema": {
-              "example": "sum-of-points",
-              "type": "string",
-              "enum": [
-                "sum-of-points",
-                "sub-of-points",
-                "purchase",
-                "raffle",
-                "raffle-winner-reward"
-              ]
-            }
-          },
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "Estado del movimiento. Filtra por igualdad exacta.",
-            "schema": {
-              "example": "active",
-              "type": "string",
-              "enum": [
-                "done",
-                "canceled",
-                "pending",
-                "delivered",
-                "active",
-                "expired"
-              ]
-            }
-          },
-          {
-            "name": "sortOrder",
-            "required": false,
-            "in": "query",
-            "description": "Orden por fecha de última actualización. Por defecto, del más nuevo al más viejo.",
-            "schema": {
-              "default": "desc",
-              "type": "string",
-              "enum": [
-                "asc",
-                "desc"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Página de movimientos. Sin envelope.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/ExternalMovementOutputDto"
-                      }
-                    },
-                    "meta": {
-                      "type": "object",
-                      "properties": {
-                        "totalItems": {
-                          "type": "integer",
-                          "example": 128
-                        },
-                        "itemCount": {
-                          "type": "integer",
-                          "example": 10
-                        },
-                        "itemsPerPage": {
-                          "type": "integer",
-                          "example": 10
-                        },
-                        "totalPages": {
-                          "type": "integer",
-                          "example": 13
-                        },
-                        "currentPage": {
-                          "type": "integer",
-                          "example": 1
-                        },
-                        "from": {
-                          "type": "integer",
-                          "example": 1
-                        },
-                        "to": {
-                          "type": "integer",
-                          "example": 10
-                        }
-                      }
-                    },
-                    "links": {
-                      "type": "object",
-                      "properties": {
-                        "first": {
-                          "type": "string",
-                          "example": "external/clients/48213/movements?page=1&limit=10"
-                        },
-                        "previous": {
-                          "type": "string",
-                          "nullable": true,
-                          "example": null
-                        },
-                        "next": {
-                          "type": "string",
-                          "nullable": true,
-                          "example": "external/clients/48213/movements?page=2&limit=10"
-                        },
-                        "last": {
-                          "type": "string",
-                          "example": "external/clients/48213/movements?page=13&limit=10"
-                        },
-                        "path": {
-                          "type": "string",
-                          "example": "external/clients/48213/movements"
-                        },
-                        "firstPageUrl": {
-                          "type": "string",
-                          "example": "external/clients/48213/movements?page=1&limit=10"
-                        },
-                        "lastPageUrl": {
-                          "type": "string",
-                          "example": "external/clients/48213/movements?page=13&limit=10"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "El cuerpo o los parámetros no pasaron la validación.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "integer",
-                      "example": 400
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "example": "2026-07-31T14:05:12.431Z"
-                    },
-                    "path": {
-                      "type": "string",
-                      "example": "/external/tags/add"
-                    },
-                    "method": {
-                      "type": "string",
-                      "example": "POST"
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Error de validación"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "nullable": true,
-                      "items": {
-                        "type": "object"
-                      }
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Falta el header `x-api-key` (`Api Key is required`), o está presente pero no corresponde a ningún comercio (`Api key is invalid`).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "integer",
-                      "example": 401
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "example": "2026-07-31T14:05:12.431Z"
-                    },
-                    "path": {
-                      "type": "string",
-                      "example": "/external/tags/add"
-                    },
-                    "method": {
-                      "type": "string",
-                      "example": "POST"
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Api key is invalid"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "nullable": true,
-                      "items": {
-                        "type": "object"
-                      }
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "La key es válida y el recurso pedido no existe.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "integer",
-                      "example": 404
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "example": "2026-07-31T14:05:12.431Z"
-                    },
-                    "path": {
-                      "type": "string",
-                      "example": "/external/tags/add"
-                    },
-                    "method": {
-                      "type": "string",
-                      "example": "POST"
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Client not found"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "nullable": true,
-                      "items": {
-                        "type": "object"
-                      }
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
-            "headers": {
-              "Retry-After": {
-                "description": "Segundos a esperar antes de reintentar.",
-                "schema": {
-                  "type": "integer",
-                  "example": 5
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "integer",
-                      "example": 429
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "example": "2026-07-31T14:05:12.431Z"
-                    },
-                    "path": {
-                      "type": "string",
-                      "example": "/external/tags/add"
-                    },
-                    "method": {
-                      "type": "string",
-                      "example": "POST"
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "ThrottlerException: Too Many Requests"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "nullable": true,
-                      "items": {
-                        "type": "object"
-                      }
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "summary": "Listar movimientos de un cliente",
-        "tags": [
-          "Movimientos"
-        ],
-        "x-mint": {
-          "href": "/api-reference/endpoints/movimientos/listar-movimientos-de-un-cliente",
-          "metadata": {
-            "title": "Listar movimientos de un cliente",
-            "sidebarTitle": "Listar movimientos de un cliente"
           }
         }
       }
@@ -12830,7 +12450,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -12897,6 +12517,443 @@
           "metadata": {
             "title": "Obtener el resumen mensual de un cliente",
             "sidebarTitle": "Obtener el resumen mensual de un cliente"
+          }
+        }
+      }
+    },
+    "/external/movements": {
+      "get": {
+        "description": "Devuelve los movimientos de puntos del comercio (sumas, restas, canjes y sorteos), paginados y ordenados por fecha de última actualización (`updatedAt`), del más nuevo al más viejo salvo que pidas `sortOrder=asc`.\n\n**Fechas**: `startDate` y `endDate` filtran por `updatedAt`, no por la fecha de alta. Un movimiento viejo que cambió de estado (por ejemplo, un canje que se entregó o se canceló) aparece en el rango en que cambió. Aceptan `AAAA-MM-DD` (el día completo, en la zona horaria del comercio) o ISO 8601 con hora (`2026-10-14T15:20:00-03:00`; con `Z` u offset se respeta, sin offset se interpreta en la zona del comercio). Ambos extremos son inclusivos.\n\n- Sin fechas: los últimos 30 días.\n- Solo `startDate`: 30 días desde esa fecha.\n- Solo `endDate`: 30 días hasta esa fecha.\n- Ambas: como máximo 365 días entre una y otra.\n\nPara recorrer todo el histórico, pedí ventanas consecutivas de hasta 365 días con `sortOrder=asc`. Los links de paginación llevan el rango ya resuelto, así que las páginas siguientes no se corren con el reloj.\n\n`status` y `externalId` filtran por igualdad exacta: `done` no incluye a `expired`.\n\nSi `clientId` no existe o pertenece a otro comercio, responde 404. Un `branchId` o `productId` de otro comercio devuelve una página vacía.\n\n**Atención**: este endpoint devuelve `{ data, meta, links }` en la raíz, sin el envelope `{ success, status, message, data }`.",
+        "operationId": "ExternalMovementsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Cantidad de resultados por página. Máximo 200.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "clientId",
+            "required": false,
+            "in": "query",
+            "description": "ID del cliente en Tienda de Puntos. Si no existe o pertenece a otro comercio, responde 404.",
+            "schema": {
+              "minimum": 1,
+              "example": 48213,
+              "type": "number"
+            }
+          },
+          {
+            "name": "branchId",
+            "required": false,
+            "in": "query",
+            "description": "ID de la sucursal. Si es de otro comercio, la página viene vacía.",
+            "schema": {
+              "minimum": 1,
+              "example": 1972,
+              "type": "number"
+            }
+          },
+          {
+            "name": "productId",
+            "required": false,
+            "in": "query",
+            "description": "ID del premio, para listar sus canjes. Si es de otro comercio, la página viene vacía.",
+            "schema": {
+              "minimum": 1,
+              "example": 315,
+              "type": "number"
+            }
+          },
+          {
+            "name": "transactionType",
+            "required": false,
+            "in": "query",
+            "description": "Tipo de movimiento.",
+            "schema": {
+              "example": "sum-of-points",
+              "type": "string",
+              "enum": [
+                "sum-of-points",
+                "sub-of-points",
+                "purchase",
+                "raffle",
+                "raffle-winner-reward"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Estado del movimiento. Filtra por igualdad exacta: `done` no incluye `expired`.",
+            "schema": {
+              "example": "active",
+              "type": "string",
+              "enum": [
+                "done",
+                "canceled",
+                "pending",
+                "delivered",
+                "active",
+                "expired"
+              ]
+            }
+          },
+          {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "Referencia que mandó tu sistema al registrar la operación (por ejemplo, el número de ticket). Filtra por igualdad exacta.",
+            "schema": {
+              "maxLength": 64,
+              "example": "TCK-000123",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "required": false,
+            "in": "query",
+            "description": "Inicio del rango sobre la fecha de última actualización (incluido). Acepta `AAAA-MM-DD` (el día completo, en la zona horaria del comercio) o ISO 8601 con hora (con `Z` u offset se respeta; sin offset, se interpreta en la zona del comercio).",
+            "schema": {
+              "maxLength": 40,
+              "example": "2026-10-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": false,
+            "in": "query",
+            "description": "Fin del rango sobre la fecha de última actualización (incluido). Acepta `AAAA-MM-DD` (el día completo, en la zona horaria del comercio) o ISO 8601 con hora (con `Z` u offset se respeta; sin offset, se interpreta en la zona del comercio).",
+            "schema": {
+              "maxLength": 40,
+              "example": "2026-10-31",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "description": "Orden por fecha de última actualización. Por defecto, del más nuevo al más viejo.",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Página de movimientos. Sin envelope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ExternalMovementOutputDto"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "totalItems": {
+                          "type": "integer",
+                          "example": 128
+                        },
+                        "itemCount": {
+                          "type": "integer",
+                          "example": 10
+                        },
+                        "itemsPerPage": {
+                          "type": "integer",
+                          "example": 10
+                        },
+                        "totalPages": {
+                          "type": "integer",
+                          "example": 13
+                        },
+                        "currentPage": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "from": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "to": {
+                          "type": "integer",
+                          "example": 10
+                        }
+                      }
+                    },
+                    "links": {
+                      "type": "object",
+                      "properties": {
+                        "first": {
+                          "type": "string",
+                          "example": "external/movements?page=1&limit=10"
+                        },
+                        "previous": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": null
+                        },
+                        "next": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "external/movements?page=2&limit=10"
+                        },
+                        "last": {
+                          "type": "string",
+                          "example": "external/movements?page=13&limit=10"
+                        },
+                        "path": {
+                          "type": "string",
+                          "example": "external/movements"
+                        },
+                        "firstPageUrl": {
+                          "type": "string",
+                          "example": "external/movements?page=1&limit=10"
+                        },
+                        "lastPageUrl": {
+                          "type": "string",
+                          "example": "external/movements?page=13&limit=10"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Los parámetros no pasaron la validación, o las fechas no son válidas. Las fechas responden con `data.code`: `HISTORY_MOVEMENTS_INVALID_DATE` (formato inválido; `data.field` indica cuál), `HISTORY_MOVEMENTS_INVALID_DATE_RANGE` (`startDate` posterior a `endDate`) o `HISTORY_MOVEMENTS_DATE_RANGE_TOO_LONG` (más de 365 días; `data.maxDays`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/movements"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "GET"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "La fecha tiene que venir como AAAA-MM-DD o en formato ISO 8601."
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el header `x-api-key` (`Api Key is required`), o está presente pero no corresponde a ningún comercio (`Api key is invalid`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 401
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Api key is invalid"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`clientId` no existe o pertenece a otro comercio.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 404
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/movements"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "GET"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Client not found"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Límite propio: 60 requests por minuto por API key. El header `Retry-After` indica cuántos segundos esperar.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos a esperar antes de reintentar.",
+                "schema": {
+                  "type": "integer",
+                  "example": 5
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 429
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-07-31T14:05:12.431Z"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "/external/tags/add"
+                    },
+                    "method": {
+                      "type": "string",
+                      "example": "POST"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "ThrottlerException: Too Many Requests"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Listar movimientos",
+        "tags": [
+          "Movimientos"
+        ],
+        "x-mint": {
+          "href": "/api-reference/endpoints/movimientos/listar-movimientos",
+          "metadata": {
+            "title": "Listar movimientos",
+            "sidebarTitle": "Listar movimientos"
           }
         }
       }
@@ -13214,7 +13271,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -13520,7 +13577,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -13936,7 +13993,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -14253,7 +14310,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -14569,7 +14626,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -14911,7 +14968,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -15228,7 +15285,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -15537,7 +15594,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -15897,7 +15954,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -16325,7 +16382,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -16691,7 +16748,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -16998,7 +17055,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -17229,7 +17286,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -17536,7 +17593,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -17887,7 +17944,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -18282,7 +18339,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -18600,7 +18657,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -19147,7 +19204,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -19700,7 +19757,7 @@
             }
           },
           "429": {
-            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
+            "description": "Rate limit excedido. El tope general es de 20 requests cada 5 segundos por API key. Tienen un límite propio, que reemplaza al general y también se cuenta por API key (por endpoint): `/external/tags` (crear y actualizar ofertas, `add` y `cancel`: 10 requests por segundo cada uno), `/external/tags/add/preview` (30 por segundo), `/external/movements` (60 por minuto), las altas, actualizaciones y rotaciones de secret de `/external/webhooks`. Los endpoints de `/external/validation-code` tienen su propio límite por comercio. Cada uno lo indica en su 429. Requests con una key inválida se limitan por IP. El header `Retry-After` indica cuántos segundos esperar antes de reintentar.",
             "headers": {
               "Retry-After": {
                 "description": "Segundos a esperar antes de reintentar.",
@@ -23405,6 +23462,79 @@
           "frequency"
         ]
       },
+      "ExternalDailyBalanceOutputDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Día local del comercio (`AAAA-MM-DD`).",
+            "example": "2026-10-14"
+          },
+          "balance": {
+            "type": "number",
+            "description": "Saldo de puntos al cierre del día.",
+            "example": 1830
+          }
+        },
+        "required": [
+          "date",
+          "balance"
+        ]
+      },
+      "ExternalMovementsSummaryOutputDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "Mes resumido (`AAAA-MM`), en la zona del comercio.",
+            "example": "2026-10"
+          },
+          "startBalance": {
+            "type": "number",
+            "description": "Saldo al inicio del mes. `null` si el historial previo no tiene saldo registrado.",
+            "example": 1200,
+            "nullable": true
+          },
+          "earned": {
+            "type": "number",
+            "description": "Puntos ganados en el mes.",
+            "example": 850
+          },
+          "used": {
+            "type": "number",
+            "description": "Puntos usados en el mes (canjes, restas y vencimientos).",
+            "example": 220
+          },
+          "expired": {
+            "type": "number",
+            "description": "Parte de `used` que fue por vencimiento.",
+            "example": 20
+          },
+          "endBalance": {
+            "type": "number",
+            "description": "Saldo al cierre del mes. `null` cuando `startBalance` es `null`.",
+            "example": 1830,
+            "nullable": true
+          },
+          "dailyBalances": {
+            "description": "Una entrada por cada día del mes que movió el saldo, en orden ascendente. El último `balance` es `endBalance`. `null` cuando `startBalance` es `null`.",
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalDailyBalanceOutputDto"
+            }
+          }
+        },
+        "required": [
+          "month",
+          "startBalance",
+          "earned",
+          "used",
+          "expired",
+          "endBalance",
+          "dailyBalances"
+        ]
+      },
       "ExternalMovementBranchOutputDto": {
         "type": "object",
         "properties": {
@@ -23417,6 +23547,39 @@
             "type": "string",
             "description": "Nombre de la sucursal.",
             "example": "Sucursal Centro",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ExternalMovementClientOutputDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "ID del cliente en Tienda de Puntos.",
+            "example": 48213
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "ExternalMovementProductOutputDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "ID del premio.",
+            "example": 315
+          },
+          "name": {
+            "type": "string",
+            "description": "Nombre del premio al momento del movimiento. Si después se renombró, acá queda el nombre viejo.",
+            "example": "Café con medialunas",
             "nullable": true
           }
         },
@@ -23514,9 +23677,29 @@
               }
             ]
           },
+          "client": {
+            "description": "Cliente del movimiento. `null` si no tiene cliente asociado.",
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalMovementClientOutputDto"
+              }
+            ]
+          },
+          "product": {
+            "description": "Premio canjeado, en los canjes. `null` si el movimiento no es de un premio.",
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExternalMovementProductOutputDto"
+              }
+            ]
+          },
           "productName": {
             "type": "string",
-            "description": "Nombre del premio, en los canjes.",
+            "description": "Nombre del premio, en los canjes. Se mantiene por compatibilidad: es el mismo valor que `product.name`, pero puede venir aunque el movimiento no tenga `product`.",
             "example": "Café con medialunas",
             "nullable": true
           },
@@ -23524,6 +23707,12 @@
             "type": "string",
             "description": "Nombre del sorteo, en inscripciones y premios de sorteos.",
             "example": "Sorteo de fin de año",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "Referencia externa de la operación. Normalmente es la que mandó tu sistema al registrarla (por ejemplo, el número de ticket). En las sumas con validación de factura la arma TDP como `<branchId>:<puntoDeVenta>:<número>`, así que para filtrarlas por `externalId` tenés que usar ese formato. `null` si no hay referencia.",
+            "example": "TCK-000123",
             "nullable": true
           },
           "createdAt": {
@@ -23545,83 +23734,13 @@
           "points",
           "balanceAfter",
           "branch",
+          "client",
+          "product",
           "productName",
           "raffleName",
+          "externalId",
           "createdAt",
           "updatedAt"
-        ]
-      },
-      "ExternalDailyBalanceOutputDto": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "description": "Día local del comercio (`AAAA-MM-DD`).",
-            "example": "2026-10-14"
-          },
-          "balance": {
-            "type": "number",
-            "description": "Saldo de puntos al cierre del día.",
-            "example": 1830
-          }
-        },
-        "required": [
-          "date",
-          "balance"
-        ]
-      },
-      "ExternalMovementsSummaryOutputDto": {
-        "type": "object",
-        "properties": {
-          "month": {
-            "type": "string",
-            "description": "Mes resumido (`AAAA-MM`), en la zona del comercio.",
-            "example": "2026-10"
-          },
-          "startBalance": {
-            "type": "number",
-            "description": "Saldo al inicio del mes. `null` si el historial previo no tiene saldo registrado.",
-            "example": 1200,
-            "nullable": true
-          },
-          "earned": {
-            "type": "number",
-            "description": "Puntos ganados en el mes.",
-            "example": 850
-          },
-          "used": {
-            "type": "number",
-            "description": "Puntos usados en el mes (canjes, restas y vencimientos).",
-            "example": 220
-          },
-          "expired": {
-            "type": "number",
-            "description": "Parte de `used` que fue por vencimiento.",
-            "example": 20
-          },
-          "endBalance": {
-            "type": "number",
-            "description": "Saldo al cierre del mes. `null` cuando `startBalance` es `null`.",
-            "example": 1830,
-            "nullable": true
-          },
-          "dailyBalances": {
-            "description": "Una entrada por cada día del mes que movió el saldo, en orden ascendente. El último `balance` es `endBalance`. `null` cuando `startBalance` es `null`.",
-            "nullable": true,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ExternalDailyBalanceOutputDto"
-            }
-          }
-        },
-        "required": [
-          "month",
-          "startBalance",
-          "earned",
-          "used",
-          "expired",
-          "endBalance",
-          "dailyBalances"
         ]
       },
       "ExternalReferralOutputDto": {
