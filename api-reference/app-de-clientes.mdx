@@ -13,7 +13,7 @@ Esta guía explica cómo armarla de forma segura y qué reglas del programa ten�
   **La API key nunca puede ir dentro de la app.** Quien la tenga puede leer y modificar los datos de **todos** tus clientes, no solo los suyos. Una app mobile se puede desarmar y la key se extrae. Si la key se filtra, regenerala desde el panel.
 </Warning>
 
-La API key representa a tu comercio, no a un cliente. La API no sabe quién está usando tu app: si le pedís `GET /external/clients/123/movements`, te devuelve los movimientos del cliente 123, sea quien sea el que preguntó. Por eso necesitás un backend propio entre la app y Tienda de Puntos, que a veces se llama BFF (backend for frontend):
+La API key representa a tu comercio, no a un cliente. La API no sabe quién está usando tu app: si le pedís `GET /external/movements?clientId=123`, te devuelve los movimientos del cliente 123, sea quien sea el que preguntó. Por eso necesitás un backend propio entre la app y Tienda de Puntos, que a veces se llama BFF (backend for frontend):
 
 1. La app se autentica contra **tu** backend, con el login que ya tengas (usuario y contraseña, Google, Apple, etc.).
 2. Tu backend guarda la API key en su configuración y llama a la API pública.
@@ -82,7 +82,7 @@ Con `applied: false` podés avisarle al usuario que el código no se aplicó, pe
     [`GET /external/clients/{clientId}/summary`](/api-reference/endpoints/clientes/obtener-el-resumen-de-un-cliente) trae en una sola llamada nivel, bonificación, referidos, encuestas, sorteos y familiares. Para el saldo y los datos del perfil: [`GET /external/clients/{id}`](/api-reference/endpoints/clientes/obtener-un-cliente) (`score`).
   </Card>
   <Card title="Movimientos" icon="receipt">
-    [`GET /external/clients/{clientId}/movements`](/api-reference/endpoints/movimientos/listar-movimientos-de-un-cliente) para el historial y [`/movements/summary`](/api-reference/endpoints/movimientos/obtener-el-resumen-mensual-de-un-cliente) para el resumen de un mes (ganados, usados, vencidos).
+    [`GET /external/movements?clientId=...`](/api-reference/endpoints/movimientos/listar-movimientos) para el historial (de a ventanas de hasta 365 días) y [`/movements/summary`](/api-reference/endpoints/movimientos/obtener-el-resumen-mensual-de-un-cliente) para el resumen de un mes (ganados, usados, vencidos).
   </Card>
   <Card title="Mis canjes" icon="gift">
     [`GET /external/purchase?clientId=...`](/api-reference/endpoints/canjes/listar-canjes) lista los canjes de ese cliente.
@@ -167,7 +167,9 @@ Con `applied: false` podés avisarle al usuario que el código no se aplicó, pe
 
 ### Interpretar los movimientos
 
-`GET /external/clients/{clientId}/movements` y `/movements/summary` responden `404` (`Client not found`) si el cliente no existe o es de otro comercio, en lugar de una respuesta vacía.
+`GET /external/movements?clientId=...` y `GET /external/clients/{clientId}/movements/summary` responden `404` (`Client not found`) si el cliente no existe o es de otro comercio, en lugar de una respuesta vacía.
+
+El listado filtra por fecha de última actualización (`updatedAt`): sin fechas trae los **últimos 30 días**, y el rango máximo es de 365 días. Para mostrar el historial completo de un cliente, pedí ventanas consecutivas hacia atrás (`endDate` y `startDate`) a medida que el usuario scrollea.
 
 El campo `points` de un movimiento viene **tal como quedó registrado** y su signo no es uniforme entre tipos. No lo uses solo para decidir si el movimiento suma o resta: mirá `transactionType` (`sum-of-points`, `sub-of-points`, `purchase`, `raffle`, `raffle-winner-reward`) y `operationType` (el origen: compra, encuesta, referido, vencimiento, etc.). Para mostrar el saldo, usá `balanceAfter` (puede venir `null` en movimientos antiguos).
 
