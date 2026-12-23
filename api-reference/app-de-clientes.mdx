@@ -82,7 +82,7 @@ Con `applied: false` podés avisarle al usuario que el código no se aplicó, pe
     [`GET /external/clients/{clientId}/summary`](/api-reference/endpoints/clientes/obtener-el-resumen-de-un-cliente) trae en una sola llamada nivel, bonificación, referidos, encuestas, sorteos y familiares. Para el saldo y los datos del perfil: [`GET /external/clients/{id}`](/api-reference/endpoints/clientes/obtener-un-cliente) (`score`).
   </Card>
   <Card title="Movimientos" icon="receipt">
-    [`GET /external/movements?clientId=...`](/api-reference/endpoints/movimientos/listar-movimientos) para el historial (de a ventanas de hasta 365 días) y [`/movements/summary`](/api-reference/endpoints/movimientos/obtener-el-resumen-mensual-de-un-cliente) para el resumen de un mes (ganados, usados, vencidos).
+    [`GET /external/movements?clientId=...`](/api-reference/endpoints/movimientos/listar-movimientos) para el historial (de a ventanas de hasta 365 días) y [`GET /external/clients/{clientId}/movements/summary`](/api-reference/endpoints/movimientos/obtener-el-resumen-mensual-de-un-cliente) para el resumen de un mes (ganados, usados, vencidos).
   </Card>
   <Card title="Mis canjes" icon="gift">
     [`GET /external/purchase?clientId=...`](/api-reference/endpoints/canjes/listar-canjes) lista los canjes de ese cliente.
